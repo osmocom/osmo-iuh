@@ -121,6 +121,11 @@ int ranap_transp_layer_addr_decode(char *addr, unsigned int addr_len,
 	int len;
 	const char *rc;
 
+	if (!addr)
+		return -EINVAL;
+	if (!trasp_layer_addr)
+		return -EINVAL;
+
 	buf = trasp_layer_addr->buf;
 	len = trasp_layer_addr->size;
 
@@ -145,6 +150,11 @@ int ranap_transp_layer_addr_decode2(struct osmo_sockaddr *addr, bool *uses_x213_
 	int len;
 	bool x213_nsap = false;
 	uint16_t icp;
+
+	if (!addr)
+		return -EINVAL;
+	if (!trasp_layer_addr)
+		return -EINVAL;
 
 	buf = trasp_layer_addr->buf;
 	len = trasp_layer_addr->size;
